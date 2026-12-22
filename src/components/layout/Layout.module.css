@@ -1,0 +1,32 @@
+.layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.main {
+  flex: 1;
+  padding-block: var(--space-8) var(--space-16);
+}
+
+.footer {
+  padding-block: var(--space-6);
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+  border-top: 1.5px dashed var(--color-border-strong);
+}
+
+.skip {
+  position: absolute;
+  top: -100px;
+  left: var(--space-4);
+  z-index: 999;
+  padding: var(--space-2) var(--space-4);
+  color: var(--color-text-inverse);
+  background: var(--color-text);
+  border-radius: var(--radius-md);
+}
+
+.skip:focus {
+  top: var(--space-2);
+}

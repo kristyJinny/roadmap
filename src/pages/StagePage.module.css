@@ -1,0 +1,126 @@
+.page {
+  display: grid;
+  gap: var(--space-6);
+  max-width: 920px;
+}
+
+.back {
+  justify-self: start;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--color-text-muted);
+}
+
+.back:hover {
+  color: var(--color-text);
+}
+
+.hero {
+  display: grid;
+  gap: var(--space-5);
+  padding: var(--space-6);
+  background: color-mix(in srgb, var(--stage-color) 10%, var(--color-surface));
+  border: 2px solid var(--color-text);
+  border-radius: var(--radius-xl);
+}
+
+.heroMain {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.heroEmoji {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  font-size: 36px;
+  background: var(--color-surface);
+  border: 2px solid var(--color-text);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 4px 0 var(--stage-color);
+}
+
+.heroText {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.stageNo {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-black);
+  letter-spacing: 0.14em;
+  color: var(--stage-color);
+}
+
+.title {
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-black);
+}
+
+.subtitle {
+  color: var(--color-text-muted);
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.heroSide {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.heroProgress {
+  flex: 1;
+}
+
+.panelWrap {
+  scroll-margin-top: calc(var(--header-h) + var(--space-6));
+}
+
+@media (min-width: 768px) {
+  .hero {
+    grid-template-columns: 1fr 200px;
+    align-items: center;
+    padding: var(--space-8);
+  }
+
+  .heroEmoji {
+    width: 80px;
+    height: 80px;
+    font-size: 44px;
+  }
+
+  .heroSide {
+    flex-direction: column;
+  }
+
+  .heroProgress {
+    width: 100%;
+  }
+}
+
+/* ---------- Locked ---------- */
+.locked {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-4);
+  max-width: 560px;
+  padding-block: var(--space-16);
+  text-align: center;
+}
+
+.lockedIcon {
+  font-size: 64px;
+}
+
+.lockedTitle {
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-black);
+}

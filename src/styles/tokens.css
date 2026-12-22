@@ -1,0 +1,113 @@
+/* ==========================================================================
+   Design Tokens — FE 도장깨기
+   모든 색상/간격/타이포는 여기서만 정의하고, 컴포넌트는 var()로만 참조합니다.
+   Breakpoints (CSS 변수는 media query에서 사용 불가 → 규칙으로 관리)
+     - mobile  : ~ 767px   (기본, 모바일 퍼스트)
+     - tablet  : 768px ~   @media (min-width: 768px)
+     - desktop : 1024px ~  @media (min-width: 1024px)
+   ========================================================================== */
+
+:root {
+  /* ---------- Color : Brand ---------- */
+  --color-primary-50: #eef2ff;
+  --color-primary-100: #e0e7ff;
+  --color-primary-200: #c7d2fe;
+  --color-primary-500: #5b5bd6;
+  --color-primary-600: #4a48c4;
+  --color-primary-700: #3b3a9e;
+
+  /* 도장 인주 컬러 */
+  --color-stamp: #d9363e;
+  --color-stamp-soft: #fde8e8;
+
+  /* ---------- Color : Neutral (종이 톤) ---------- */
+  --color-bg: #f8f4ec;
+  --color-bg-dot: #e9e1d2;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f3eee4;
+  --color-border: #e4dccd;
+  --color-border-strong: #cbbfa9;
+  --color-text: #1f1c17;
+  --color-text-muted: #6b6457;
+  --color-text-subtle: #9a9284;
+  --color-text-inverse: #ffffff;
+
+  /* ---------- Color : Semantic ---------- */
+  --color-success: #2b9a66;
+  --color-success-soft: #e3f5ec;
+  --color-warning: #d98a0b;
+  --color-warning-soft: #fdf1dc;
+  --color-danger: #d9363e;
+  --color-danger-soft: #fde8e8;
+  --color-locked: #a8a092;
+
+  /* ---------- Color : Stage (1~7 단계, 띠 색상 컨셉) ---------- */
+  --stage-1: #e8590c; /* HTML */
+  --stage-2: #1c7ed6; /* CSS */
+  --stage-3: #e0a800; /* JS */
+  --stage-4: #0ca678; /* Async */
+  --stage-5: #1098ad; /* React */
+  --stage-6: #7048e8; /* Advanced */
+  --stage-7: #212529; /* Master — 검은 띠 */
+
+  /* ---------- Typography ---------- */
+  --font-sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont,
+    system-ui, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
+
+  --fs-xs: 0.75rem;   /* 12 */
+  --fs-sm: 0.875rem;  /* 14 */
+  --fs-md: 1rem;      /* 16 */
+  --fs-lg: 1.125rem;  /* 18 */
+  --fs-xl: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);   /* 20 → 24 */
+  --fs-2xl: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);     /* 24 → 32 */
+  --fs-3xl: clamp(2rem, 1.4rem + 2.4vw, 3rem);       /* 32 → 48 */
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-black: 800;
+
+  --lh-tight: 1.25;
+  --lh-normal: 1.6;
+
+  /* ---------- Spacing (4px grid) ---------- */
+  --space-1: 0.25rem;  /* 4 */
+  --space-2: 0.5rem;   /* 8 */
+  --space-3: 0.75rem;  /* 12 */
+  --space-4: 1rem;     /* 16 */
+  --space-5: 1.25rem;  /* 20 */
+  --space-6: 1.5rem;   /* 24 */
+  --space-8: 2rem;     /* 32 */
+  --space-10: 2.5rem;  /* 40 */
+  --space-12: 3rem;    /* 48 */
+  --space-16: 4rem;    /* 64 */
+
+  /* ---------- Radius ---------- */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 999px;
+
+  /* ---------- Shadow ---------- */
+  --shadow-sm: 0 1px 2px rgb(31 28 23 / 0.06);
+  --shadow-md: 0 4px 14px rgb(31 28 23 / 0.08);
+  --shadow-lg: 0 12px 32px rgb(31 28 23 / 0.12);
+  --shadow-pop: 0 4px 0 var(--color-text); /* 버튼/카드 하단 팝 그림자 */
+
+  /* ---------- Motion ---------- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-fast: 120ms;
+  --duration-base: 220ms;
+  --duration-slow: 480ms;
+
+  /* ---------- Layout ---------- */
+  --container-max: 1120px;
+  --container-pad: clamp(1rem, 0.5rem + 2.5vw, 2rem);
+  --header-h: 64px;
+  --z-header: 50;
+  --z-modal: 100;
+}

@@ -1,0 +1,164 @@
+/* 모바일: 왼쪽 타임라인 / 데스크톱: 지그재그 */
+.item {
+  position: relative;
+  padding-left: 56px;
+}
+
+.dot {
+  position: absolute;
+  top: var(--space-5);
+  left: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  font-weight: var(--fw-black);
+  color: var(--color-text-inverse);
+  background: var(--stage-color);
+  border: 3px solid var(--color-text);
+  border-radius: 50%;
+  box-shadow: 0 3px 0 var(--color-text);
+}
+
+.card {
+  position: relative;
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  background: var(--color-surface);
+  border: 2px solid var(--color-text);
+  border-top: 8px solid var(--stage-color);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 6px 0 var(--color-text);
+  transition:
+    transform var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out);
+}
+
+a.card:hover {
+  transform: translateY(-4px) rotate(-0.4deg);
+  box-shadow: 0 10px 0 var(--color-text);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.no {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-black);
+  letter-spacing: 0.12em;
+  color: var(--stage-color);
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.emoji {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  font-size: 28px;
+  background: color-mix(in srgb, var(--stage-color) 14%, white);
+  border-radius: var(--radius-md);
+}
+
+.title {
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-black);
+}
+
+.subtitle {
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+}
+
+.stamp {
+  position: absolute;
+  right: var(--space-3);
+  bottom: var(--space-8);
+  pointer-events: none;
+}
+
+/* ---------- Status ---------- */
+.item[data-status='locked'] .card {
+  cursor: not-allowed;
+  border-top-color: var(--color-locked);
+  border-style: dashed;
+  box-shadow: none;
+  opacity: 0.6;
+  filter: grayscale(1);
+}
+
+.item[data-status='locked'] .dot {
+  background: var(--color-locked);
+  box-shadow: none;
+}
+
+.item[data-status='available'] .dot,
+.item[data-status='in-progress'] .dot {
+  animation: pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    box-shadow:
+      0 3px 0 var(--color-text),
+      0 0 0 0 color-mix(in srgb, var(--stage-color) 50%, transparent);
+  }
+  50% {
+    box-shadow:
+      0 3px 0 var(--color-text),
+      0 0 0 10px transparent;
+  }
+}
+
+/* ---------- Desktop: 지그재그 ---------- */
+@media (min-width: 1024px) {
+  .item {
+    width: calc(50% - 44px);
+    padding-left: 0;
+  }
+
+  .item:nth-child(odd) {
+    justify-self: start;
+  }
+
+  .item:nth-child(even) {
+    justify-self: end;
+  }
+
+  .dot {
+    top: var(--space-8);
+    width: 48px;
+    height: 48px;
+    font-size: var(--fs-lg);
+  }
+
+  .item:nth-child(odd) .dot {
+    left: auto;
+    right: -68px;
+  }
+
+  .item:nth-child(even) .dot {
+    left: -68px;
+  }
+}

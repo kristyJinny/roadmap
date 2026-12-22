@@ -1,0 +1,91 @@
+.page {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.head {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.title {
+  font-size: var(--fs-3xl);
+  font-weight: var(--fw-black);
+}
+
+.desc {
+  color: var(--color-text-muted);
+}
+
+.layout {
+  display: grid;
+  gap: var(--space-8);
+  align-items: start;
+}
+
+.side {
+  display: grid;
+  gap: var(--space-3);
+}
+
+/* 수첩 종이 */
+.book {
+  padding: clamp(var(--space-5), 4vw, var(--space-10));
+  background:
+    repeating-linear-gradient(transparent 0 31px, var(--color-border) 31px 32px),
+    #fffdf8;
+  border: 2px solid var(--color-text);
+  border-left: 14px solid #8c2f39;
+  border-radius: var(--radius-md) var(--radius-xl) var(--radius-xl) var(--radius-md);
+  box-shadow: 0 8px 0 var(--color-text);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--space-8) var(--space-4);
+}
+
+.slot {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  text-align: center;
+}
+
+.slotText {
+  display: grid;
+  gap: 2px;
+}
+
+.slotNo {
+  font-size: 11px;
+  font-weight: var(--fw-black);
+  letter-spacing: 0.12em;
+  color: var(--color-text-subtle);
+}
+
+.slotTitle {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+}
+
+a.slotTitle:hover {
+  text-decoration: underline;
+}
+
+.slotDate {
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 1024px) {
+  .layout {
+    grid-template-columns: 320px 1fr;
+  }
+
+  .side {
+    position: sticky;
+    top: calc(var(--header-h) + var(--space-6));
+  }
+}

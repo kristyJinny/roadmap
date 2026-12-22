@@ -1,0 +1,85 @@
+.card {
+  overflow: hidden;
+  background: var(--color-surface);
+  border: 2px solid var(--color-text);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 8px 0 var(--color-text);
+}
+
+/* 띠 그래픽 */
+.belt {
+  position: relative;
+  height: 22px;
+  background: var(--belt);
+  border-bottom: 2px solid var(--color-text);
+}
+
+.knot {
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 34px;
+  height: 30px;
+  background: var(--belt);
+  border: 2px solid var(--color-text);
+  border-radius: 6px;
+  transform: translateX(-50%);
+}
+
+.body {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-6);
+}
+
+.label {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.1em;
+  color: var(--color-text-subtle);
+}
+
+.rank {
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-black);
+}
+
+.rank span {
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-semibold);
+  color: var(--color-text-muted);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+
+.stats div {
+  padding: var(--space-3);
+  background: var(--color-surface-muted);
+  border-radius: var(--radius-md);
+}
+
+.stats dt {
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+}
+
+.stats dd {
+  margin: 0;
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-black);
+  font-variant-numeric: tabular-nums;
+}
+
+.stats small {
+  font-size: var(--fs-sm);
+  color: var(--color-text-subtle);
+}
+
+.next {
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+}

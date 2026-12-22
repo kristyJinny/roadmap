@@ -1,0 +1,81 @@
+.hero {
+  display: grid;
+  gap: var(--space-8);
+  align-items: center;
+  padding-bottom: var(--space-12);
+}
+
+.heroText {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.eyebrow {
+  justify-self: start;
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-black);
+  letter-spacing: 0.12em;
+  background: var(--color-surface);
+  border: 2px solid var(--color-text);
+  border-radius: var(--radius-full);
+}
+
+.title {
+  font-size: var(--fs-3xl);
+  font-weight: var(--fw-black);
+  letter-spacing: -0.02em;
+}
+
+.title mark {
+  padding-inline: 0.1em;
+  color: inherit;
+  background: linear-gradient(transparent 58%, color-mix(in srgb, var(--color-stamp) 35%, transparent) 58%);
+}
+
+.desc {
+  max-width: 52ch;
+  font-size: var(--fs-lg);
+  color: var(--color-text-muted);
+}
+
+.desc b {
+  color: var(--color-text);
+}
+
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.roadmap {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.sectionHead {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.sectionTitle {
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-black);
+}
+
+.sectionDesc {
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 1024px) {
+  .hero {
+    grid-template-columns: 1.4fr 1fr;
+    gap: var(--space-12);
+    padding-block: var(--space-8) var(--space-16);
+  }
+
+  .sectionHead {
+    text-align: center;
+  }
+}

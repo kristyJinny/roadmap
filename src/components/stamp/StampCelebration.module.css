@@ -1,0 +1,87 @@
+.dialog {
+  width: min(440px, calc(100% - 2 * var(--space-4)));
+  max-height: none;
+  padding: 0;
+  overflow: visible;
+  background: transparent;
+  border: 0;
+}
+
+.dialog::backdrop {
+  background: rgb(31 28 23 / 0.55);
+  backdrop-filter: blur(3px);
+}
+
+.paper {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-4);
+  padding: var(--space-8) var(--space-6);
+  text-align: center;
+  background: var(--color-bg);
+  border: 3px solid var(--color-text);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 10px 0 var(--color-text);
+  animation: pop-in 360ms var(--ease-bounce) both;
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.92);
+  }
+}
+
+.eyebrow {
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-black);
+  letter-spacing: 0.16em;
+  color: var(--color-text-inverse);
+  background: var(--color-stamp);
+  border-radius: var(--radius-full);
+}
+
+.title {
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-black);
+}
+
+.desc {
+  color: var(--color-text-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+/* ---------- Confetti ---------- */
+.confetti {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.confetti i {
+  position: absolute;
+  top: -20px;
+  left: var(--x);
+  width: 10px;
+  height: 16px;
+  background: var(--color);
+  border-radius: 2px;
+  transform: rotate(var(--rotate));
+  animation: fall 2.4s var(--delay) ease-in forwards;
+}
+
+@keyframes fall {
+  to {
+    top: 110%;
+    transform: rotate(calc(var(--rotate) + 540deg)) translateX(40px);
+  }
+}

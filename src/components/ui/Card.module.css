@@ -1,0 +1,21 @@
+.card {
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.pop {
+  border: 2px solid var(--color-text);
+  box-shadow: 0 6px 0 var(--color-text);
+}
+
+.sm {
+  padding: var(--space-4);
+}
+.md {
+  padding: var(--space-5);
+}
+.lg {
+  padding: clamp(var(--space-5), 4vw, var(--space-8));
+}

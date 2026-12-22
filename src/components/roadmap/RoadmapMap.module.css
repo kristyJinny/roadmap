@@ -1,0 +1,47 @@
+.map {
+  position: relative;
+  display: grid;
+  gap: var(--space-6);
+}
+
+/* 연결선 */
+.map::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 18px;
+  border-left: 4px dashed var(--color-border-strong);
+}
+
+.list {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.flag {
+  position: relative;
+  justify-self: start;
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-black);
+  letter-spacing: 0.08em;
+  background: var(--color-surface);
+  border: 2px solid var(--color-text);
+  border-radius: var(--radius-full);
+}
+
+@media (min-width: 1024px) {
+  .map::before {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .list {
+    gap: var(--space-4);
+  }
+
+  .flag {
+    justify-self: center;
+  }
+}
