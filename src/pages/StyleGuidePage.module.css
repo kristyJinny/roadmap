@@ -45,7 +45,7 @@
 }
 
 .toc a:hover {
-  border-color: var(--color-text);
+  border-color: var(--color-ink);
 }
 
 .section {
@@ -168,7 +168,7 @@
   min-width: 480px;
   border-collapse: collapse;
   background: var(--color-surface);
-  border: 2px solid var(--color-text);
+  border: 2px solid var(--color-ink);
 }
 
 .table th,

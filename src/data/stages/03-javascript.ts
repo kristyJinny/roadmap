@@ -87,14 +87,17 @@ const count = data.count ?? 0;`,
       title: '장바구니 합계 계산기',
       description: '상품 배열에서 수량 × 가격의 합계를 reduce로 구하고, 품절 상품을 filter로 제외하세요.',
       difficulty: 1,
-      starterCode: {
-        lang: 'js',
-        snippet: `const cart = [
+      playground: {
+        js: `const cart = [
   { name: '키보드', price: 89000, qty: 1, soldOut: false },
   { name: '마우스', price: 39000, qty: 2, soldOut: false },
   { name: '모니터', price: 329000, qty: 1, soldOut: true },
 ];
-// TODO: total 계산`,
+
+// TODO: filter + reduce 로 total 계산
+const total = 0;
+
+console.log('합계:', total.toLocaleString('ko-KR') + '원'); // 기대값: 167,000원`,
       },
     },
     {
@@ -102,6 +105,21 @@ const count = data.count ?? 0;`,
       title: '불변 업데이트 연습',
       description: 'todos 배열에서 특정 id의 done만 토글하는 함수 toggleTodo(todos, id)를 원본 변경 없이 작성하세요.',
       difficulty: 2,
+      playground: {
+        js: `const todos = [
+  { id: 1, title: 'HTML 복습', done: true },
+  { id: 2, title: 'CSS Grid 연습', done: false },
+];
+
+function toggleTodo(todos, id) {
+  // TODO: map + spread 로 새 배열 반환
+}
+
+const next = toggleTodo(todos, 2);
+console.log(next);
+console.log('원본 유지?', todos[1].done === false);
+console.log('새 배열?', next !== todos);`,
+      },
     },
     {
       id: 'js-p3',

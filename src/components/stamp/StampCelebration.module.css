@@ -20,9 +20,9 @@
   padding: var(--space-8) var(--space-6);
   text-align: center;
   background: var(--color-bg);
-  border: 3px solid var(--color-text);
+  border: 3px solid var(--color-ink);
   border-radius: var(--radius-xl);
-  box-shadow: 0 10px 0 var(--color-text);
+  box-shadow: 0 10px 0 var(--color-shadow-ink);
   animation: pop-in 360ms var(--ease-bounce) both;
 }
 

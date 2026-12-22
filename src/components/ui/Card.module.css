@@ -6,8 +6,8 @@
 }
 
 .pop {
-  border: 2px solid var(--color-text);
-  box-shadow: 0 6px 0 var(--color-text);
+  border: 2px solid var(--color-ink);
+  box-shadow: 0 6px 0 var(--color-shadow-ink);
 }
 
 .sm {

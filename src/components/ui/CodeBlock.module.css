@@ -1,7 +1,7 @@
 .block {
   overflow: hidden;
   background: #1e1b2e;
-  border: 2px solid var(--color-text);
+  border: 2px solid var(--color-ink);
   border-radius: var(--radius-md);
 }
 

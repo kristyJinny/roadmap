@@ -91,12 +91,85 @@ export const stage05: Stage = {
       description: 'npm create vite@latest 로 React + TypeScript 프로젝트를 만들고, 기존 HTML/CSS 시안을 Header / Card / Footer 컴포넌트로 분리하세요.',
       difficulty: 1,
       starterCode: { lang: 'bash', snippet: 'npm create vite@latest my-app -- --template react-ts' },
+      hint: '로컬 설치 전에, 아래 에디터에서 먼저 컴포넌트 분리를 연습해 보세요.',
+      playground: {
+        react: `// 하나로 뭉쳐 있는 마크업을 Header / Card / Footer 컴포넌트로 분리해 보세요
+// Card는 title, desc를 props로 받도록!
+
+export default function App() {
+  return (
+    <div className="page">
+      <header className="header">
+        <strong>FE 도장깨기</strong>
+        <nav>로드맵 · 도장 수첩</nav>
+      </header>
+
+      <main className="cards">
+        <article className="card">
+          <h2>HTML</h2>
+          <p>시맨틱 마크업</p>
+        </article>
+        <article className="card">
+          <h2>CSS</h2>
+          <p>레이아웃 & 반응형</p>
+        </article>
+        <article className="card">
+          <h2>JS</h2>
+          <p>모던 자바스크립트</p>
+        </article>
+      </main>
+
+      <footer className="footer">© 2026</footer>
+    </div>
+  );
+}`,
+        css: `.header { display: flex; justify-content: space-between; padding-bottom: 12px; border-bottom: 2px solid #222; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; margin-block: 16px; }
+.card { padding: 12px; border: 2px solid #222; border-radius: 12px; }
+.card h2 { margin: 0 0 4px; font-size: 18px; }
+.footer { color: #888; font-size: 13px; }`,
+      },
     },
     {
       id: 'react-p2',
       title: 'Button 컴포넌트 설계',
       description: 'variant(primary/secondary/ghost), size(sm/md/lg), disabled를 props로 받는 Button 컴포넌트를 만드세요.',
       difficulty: 2,
+      playground: {
+        react: `import type { ReactNode } from 'react';
+
+type ButtonProps = {
+  variant?: 'primary' | 'secondary' | 'ghost';
+  size?: 'sm' | 'md' | 'lg';
+  disabled?: boolean;
+  children: ReactNode;
+};
+
+function Button({ variant = 'primary', size = 'md', disabled, children }: ButtonProps) {
+  // TODO: variant, size에 맞는 className 적용 (CSS 탭에 클래스가 준비돼 있어요)
+  return <button disabled={disabled}>{children}</button>;
+}
+
+export default function App() {
+  return (
+    <div className="row">
+      <Button>Primary</Button>
+      <Button variant="secondary" size="lg">Secondary</Button>
+      <Button variant="ghost" size="sm">Ghost</Button>
+      <Button disabled>Disabled</Button>
+    </div>
+  );
+}`,
+        css: `.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.btn { border: 2px solid #222; border-radius: 8px; font-weight: 700; cursor: pointer; }
+.btn:disabled { opacity: .4; cursor: not-allowed; }
+.btn--primary { background: #5b5bd6; color: #fff; }
+.btn--secondary { background: #fff; }
+.btn--ghost { background: transparent; border-color: transparent; }
+.btn--sm { padding: 4px 10px; font-size: 13px; }
+.btn--md { padding: 8px 16px; font-size: 15px; }
+.btn--lg { padding: 12px 22px; font-size: 17px; }`,
+      },
     },
     {
       id: 'react-p3',
@@ -104,6 +177,65 @@ export const stage05: Stage = {
       description: '추가 / 완료 토글 / 삭제 / 필터(전체·진행·완료)가 되는 Todo 앱을 만드세요. state는 todos와 filter 두 개만 사용합니다.',
       difficulty: 2,
       hint: '필터링된 목록은 state가 아니라 렌더링 중에 계산하세요.',
+      playground: {
+        react: `import { useState } from 'react';
+
+type Todo = { id: number; title: string; done: boolean };
+type Filter = 'all' | 'active' | 'done';
+
+const FILTERS: { key: Filter; label: string }[] = [
+  { key: 'all', label: '전체' },
+  { key: 'active', label: '진행' },
+  { key: 'done', label: '완료' },
+];
+
+export default function App() {
+  const [todos, setTodos] = useState<Todo[]>([
+    { id: 1, title: 'React 기초 복습', done: false },
+  ]);
+  const [filter, setFilter] = useState<Filter>('all');
+
+  // TODO: filter에 맞게 렌더링 중에 계산
+  const visible = todos;
+
+  // React 19: form action에 함수를 바로 전달
+  function addTodo(formData: FormData) {
+    const title = String(formData.get('title') ?? '').trim();
+    if (!title) return;
+    setTodos([...todos, { id: Date.now(), title, done: false }]);
+  }
+
+  // TODO: toggleTodo(id), deleteTodo(id)
+
+  return (
+    <>
+      <form action={addTodo} className="add">
+        <input name="title" placeholder="할 일 입력" />
+        <button>추가</button>
+      </form>
+
+      <div className="filters">
+        {FILTERS.map((f) => (
+          <button key={f.key} aria-pressed={filter === f.key} onClick={() => setFilter(f.key)}>
+            {f.label}
+          </button>
+        ))}
+      </div>
+
+      <ul>
+        {visible.map((todo) => (
+          <li key={todo.id}>{todo.title}</li>
+        ))}
+      </ul>
+    </>
+  );
+}`,
+        css: `.add { display: flex; gap: 8px; }
+.add input { flex: 1; padding: 8px; }
+.filters { display: flex; gap: 4px; margin: 12px 0; }
+.filters button[aria-pressed="true"] { background: #222; color: #fff; }
+ul { padding-left: 20px; }`,
+      },
     },
   ],
   quiz: [

@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/Button';
 import { CodeBlock } from '@/components/ui/CodeBlock';
 import { ProgressBar } from '@/components/ui/ProgressBar';
 import { cx } from '@/lib/cx';
+import { shuffledIndexes } from '@/lib/shuffle';
 import styles from './Panel.module.css';
 
 /* ---------- 퀴즈 진행 상태 머신 ---------- */
@@ -14,15 +15,27 @@ interface QuizState {
   revealed: boolean;
   correct: number;
   finished: boolean;
+  /** 문항별 보기 표시 순서 (원본 인덱스 배열) */
+  orders: number[][];
 }
 
 type QuizAction =
   | { type: 'select'; option: number }
   | { type: 'reveal'; isCorrect: boolean }
   | { type: 'next'; total: number }
-  | { type: 'restart' };
+  | { type: 'restart'; orders: number[][] };
 
-const initialQuiz: QuizState = { index: 0, selected: null, revealed: false, correct: 0, finished: false };
+const createQuizState = (orders: number[][]): QuizState => ({
+  index: 0,
+  selected: null,
+  revealed: false,
+  correct: 0,
+  finished: false,
+  orders,
+});
+
+/** 도전할 때마다 보기 순서를 새로 섞습니다 */
+const shuffleOrders = (stage: Stage) => stage.quiz.map((q) => shuffledIndexes(q.options.length));
 
 function quizReducer(state: QuizState, action: QuizAction): QuizState {
   switch (action.type) {
@@ -35,7 +48,7 @@ function quizReducer(state: QuizState, action: QuizAction): QuizState {
         ? { ...state, finished: true }
         : { ...state, index: state.index + 1, selected: null, revealed: false };
     case 'restart':
-      return initialQuiz;
+      return createQuizState(action.orders);
   }
 }
 
@@ -46,7 +59,7 @@ interface QuizPanelProps {
 }
 
 export function QuizPanel({ stage, bestScore, onFinish }: QuizPanelProps) {
-  const [quiz, dispatch] = useReducer(quizReducer, initialQuiz);
+  const [quiz, dispatch] = useReducer(quizReducer, stage, (s) => createQuizState(shuffleOrders(s)));
   const total = stage.quiz.length;
   const q = stage.quiz[quiz.index];
   const score = Math.round((quiz.correct / total) * 100);
@@ -68,7 +81,7 @@ export function QuizPanel({ stage, bestScore, onFinish }: QuizPanelProps) {
             : `${PASS_SCORE}점 이상이면 도장을 받을 수 있어요. 이론을 복습하고 다시 도전해 보세요.`}
         </p>
         <div className={styles.actions}>
-          <Button variant="secondary" onClick={() => dispatch({ type: 'restart' })}>
+          <Button variant="secondary" onClick={() => dispatch({ type: 'restart', orders: shuffleOrders(stage) })}>
             다시 풀기
           </Button>
           {passed && (
@@ -100,7 +113,8 @@ export function QuizPanel({ stage, bestScore, onFinish }: QuizPanelProps) {
       {q.code && <CodeBlock {...q.code} />}
 
       <ul className={styles.options} role="radiogroup" aria-labelledby="quiz-title">
-        {q.options.map((option, i) => {
+        {quiz.orders[quiz.index].map((i, position) => {
+          const option = q.options[i];
           const state = quiz.revealed
             ? i === q.answer
               ? styles.optionCorrect
@@ -121,7 +135,7 @@ export function QuizPanel({ stage, bestScore, onFinish }: QuizPanelProps) {
                 disabled={quiz.revealed}
                 onClick={() => dispatch({ type: 'select', option: i })}
               >
-                <span className={styles.optionKey}>{String.fromCharCode(65 + i)}</span>
+                <span className={styles.optionKey}>{String.fromCharCode(65 + position)}</span>
                 <span>{option}</span>
               </button>
             </li>

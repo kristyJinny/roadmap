@@ -1,0 +1,208 @@
+.playground {
+  display: grid;
+  gap: var(--space-4);
+}
+
+/* ---------- Editor ---------- */
+.editor {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.tabs {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.tab {
+  position: relative;
+  height: 32px;
+  padding-inline: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  color: var(--color-text-muted);
+  background: var(--color-surface-muted);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.tabActive {
+  color: var(--color-bg);
+  background: var(--color-text);
+  border-color: var(--color-text);
+}
+
+.tabDot {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 5px;
+  height: 5px;
+  background: var(--color-success);
+  border-radius: 50%;
+}
+
+.buttons {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.cm {
+  overflow: hidden;
+  font-size: var(--fs-sm);
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-md);
+}
+
+.cm :global(.cm-editor) {
+  font-family: var(--font-mono);
+}
+
+.cm :global(.cm-editor.cm-focused) {
+  outline: none;
+}
+
+.tip {
+  font-size: var(--fs-xs);
+  color: var(--color-text-subtle);
+}
+
+.tip kbd {
+  padding: 0 4px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  background: var(--color-surface-muted);
+  border: 1px solid var(--color-border-strong);
+  border-radius: 4px;
+}
+
+/* ---------- Output ---------- */
+.output {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-width: 0;
+  overflow: hidden;
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-md);
+}
+
+.previewHead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  color: var(--color-text-muted);
+  background: var(--color-surface-muted);
+  border-bottom: 1.5px solid var(--color-border);
+}
+
+.previewDots {
+  display: flex;
+  gap: 5px;
+}
+
+.previewDots i {
+  width: 9px;
+  height: 9px;
+  background: var(--color-border-strong);
+  border-radius: 50%;
+}
+
+/* 미리보기는 사용자의 결과물이므로 테마와 무관하게 흰 배경 */
+.preview {
+  display: block;
+  width: 100%;
+  min-height: 220px;
+  height: 100%;
+  background: #fff;
+  border: 0;
+}
+
+.console {
+  max-height: 180px;
+  overflow-y: auto;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: #e9e6f7;
+  background: #1e1b2e;
+}
+
+.consoleHead {
+  position: sticky;
+  top: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: var(--space-1) var(--space-3);
+  font-weight: var(--fw-bold);
+  color: #a9a4c4;
+  background: #2a2640;
+}
+
+.clear {
+  font-size: 11px;
+  color: #a9a4c4;
+  background: none;
+  border: 0;
+}
+
+.clear:hover {
+  color: #fff;
+}
+
+.empty {
+  padding: var(--space-3);
+  color: #7d7898;
+}
+
+.logs {
+  padding: var(--space-1) 0;
+}
+
+.log {
+  padding: 3px var(--space-3);
+  white-space: pre-wrap;
+  word-break: break-all;
+  border-bottom: 1px solid #2c2842;
+}
+
+.info {
+  color: #8ecbff;
+}
+
+.warn {
+  color: #ffd27a;
+  background: rgb(255 210 122 / 0.08);
+}
+
+.error {
+  color: #ff8a8f;
+  background: rgb(255 93 101 / 0.1);
+}
+
+@media (min-width: 1024px) {
+  .playground {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: stretch;
+  }
+}
+
+.modeBadge {
+  display: inline-flex;
+  align-items: center;
+  margin-left: var(--space-2);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  color: var(--stage-5);
+}

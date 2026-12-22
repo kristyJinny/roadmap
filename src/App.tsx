@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react';
 import { createBrowserRouter, RouterProvider } from 'react-router';
 import { ProgressProvider } from '@/features/progress/ProgressProvider';
+import { ThemeProvider } from '@/features/theme/ThemeProvider';
 import { Layout } from '@/components/layout/Layout';
 import { HomePage } from '@/pages/HomePage';
 import { StagePage } from '@/pages/StagePage';
@@ -33,8 +34,10 @@ const router = createBrowserRouter([
 
 export function App() {
   return (
-    <ProgressProvider>
-      <RouterProvider router={router} />
-    </ProgressProvider>
+    <ThemeProvider>
+      <ProgressProvider>
+        <RouterProvider router={router} />
+      </ProgressProvider>
+    </ThemeProvider>
   );
 }

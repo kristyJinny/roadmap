@@ -1,9 +1,9 @@
 .card {
   overflow: hidden;
   background: var(--color-surface);
-  border: 2px solid var(--color-text);
+  border: 2px solid var(--color-ink);
   border-radius: var(--radius-xl);
-  box-shadow: 0 8px 0 var(--color-text);
+  box-shadow: 0 8px 0 var(--color-shadow-ink);
 }
 
 /* 띠 그래픽 */
@@ -11,7 +11,7 @@
   position: relative;
   height: 22px;
   background: var(--belt);
-  border-bottom: 2px solid var(--color-text);
+  border-bottom: 2px solid var(--color-ink);
 }
 
 .knot {
@@ -21,7 +21,7 @@
   width: 34px;
   height: 30px;
   background: var(--belt);
-  border: 2px solid var(--color-text);
+  border: 2px solid var(--color-ink);
   border-radius: 6px;
   transform: translateX(-50%);
 }

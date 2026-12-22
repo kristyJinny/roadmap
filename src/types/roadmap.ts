@@ -15,6 +15,18 @@ export interface Lesson {
   code?: CodeSample;
 }
 
+/**
+ * 실습 에디터 스타터 코드
+ * - html / css / js : 바닐라 모드 (정의된 탭이 먼저 열림)
+ * - react (+ css)   : React 모드. JSX/TSX로 작성하고 `export default function App` 을 자동 렌더링
+ */
+export interface PlaygroundFiles {
+  html?: string;
+  css?: string;
+  js?: string;
+  react?: string;
+}
+
 /** 실습 미션 */
 export interface PracticeTask {
   id: string;
@@ -23,6 +35,8 @@ export interface PracticeTask {
   difficulty: 1 | 2 | 3;
   hint?: string;
   starterCode?: CodeSample;
+  /** 있으면 브라우저에서 바로 실행 가능한 코드 에디터 제공 */
+  playground?: PlaygroundFiles;
 }
 
 /** 퀴즈 문항 */

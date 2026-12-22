@@ -1,0 +1,29 @@
+.toggle {
+  position: relative;
+  flex-shrink: 0;
+  width: 60px;
+  height: 36px;
+  padding: 0;
+  background: var(--color-surface-muted);
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-full);
+}
+
+.thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  font-size: 15px;
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-ink);
+  border-radius: 50%;
+  transition: transform var(--duration-base) var(--ease-bounce);
+}
+
+.thumb[data-dark='true'] {
+  transform: translateX(24px);
+}

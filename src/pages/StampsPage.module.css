@@ -25,7 +25,7 @@
 
 .side {
   display: grid;
-  gap: var(--space-3);
+  gap: var(--space-6);
 }
 
 /* 수첩 종이 */
@@ -33,11 +33,11 @@
   padding: clamp(var(--space-5), 4vw, var(--space-10));
   background:
     repeating-linear-gradient(transparent 0 31px, var(--color-border) 31px 32px),
-    #fffdf8;
-  border: 2px solid var(--color-text);
+    var(--color-paper);
+  border: 2px solid var(--color-ink);
   border-left: 14px solid #8c2f39;
   border-radius: var(--radius-md) var(--radius-xl) var(--radius-xl) var(--radius-md);
-  box-shadow: 0 8px 0 var(--color-text);
+  box-shadow: 0 8px 0 var(--color-shadow-ink);
 }
 
 .grid {
@@ -82,10 +82,5 @@ a.slotTitle:hover {
 @media (min-width: 1024px) {
   .layout {
     grid-template-columns: 320px 1fr;
-  }
-
-  .side {
-    position: sticky;
-    top: calc(var(--header-h) + var(--space-6));
   }
 }

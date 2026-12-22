@@ -4,9 +4,9 @@
   gap: var(--space-6);
   padding: clamp(var(--space-5), 4vw, var(--space-10));
   background: var(--color-surface);
-  border: 2px solid var(--color-text);
+  border: 2px solid var(--color-ink);
   border-radius: var(--radius-xl);
-  box-shadow: 0 8px 0 var(--color-text);
+  box-shadow: 0 8px 0 var(--color-shadow-ink);
 }
 
 .eyebrow {
@@ -57,9 +57,9 @@
 }
 
 .chipActive {
-  color: var(--color-text-inverse);
+  color: var(--color-bg);
   background: var(--color-text);
-  border-color: var(--color-text);
+  border-color: var(--color-ink);
 }
 
 .chipLabel {
@@ -218,7 +218,7 @@
 }
 
 .option:hover:not(:disabled) {
-  border-color: var(--color-text);
+  border-color: var(--color-ink);
   transform: translateX(4px);
 }
 
@@ -317,4 +317,12 @@
   font-size: var(--fs-3xl);
   font-weight: var(--fw-black);
   color: var(--color-text);
+}
+
+.labIcon {
+  font-size: 0.9em;
+}
+
+.editorToggle {
+  justify-self: start;
 }

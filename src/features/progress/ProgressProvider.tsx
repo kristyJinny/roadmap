@@ -1,7 +1,8 @@
 import { createContext, use, useEffect, useMemo, useReducer, type ReactNode } from 'react';
-import { progressReducer, type ProgressState } from './progressReducer';
+import { initialProgress, progressReducer, type ProgressState } from './progressReducer';
 
-const STORAGE_KEY = 'fe-dojo:progress:v1';
+const STORAGE_KEY = 'fe-dojo:progress:v2';
+const LEGACY_STORAGE_KEY = 'fe-dojo:progress:v1';
 
 interface ProgressContextValue {
   state: ProgressState;
@@ -16,11 +17,23 @@ const ProgressContext = createContext<ProgressContextValue | null>(null);
 function loadProgress(): ProgressState {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? (JSON.parse(raw) as ProgressState) : {};
+    if (raw) {
+      const parsed = JSON.parse(raw) as Partial<ProgressState>;
+      return { stages: parsed.stages ?? {}, activeDays: parsed.activeDays ?? [] };
+    }
+    // v1(스테이지 맵만 저장) → v2 마이그레이션
+    const legacy = localStorage.getItem(LEGACY_STORAGE_KEY);
+    if (legacy) {
+      localStorage.removeItem(LEGACY_STORAGE_KEY);
+      return { stages: JSON.parse(legacy) as ProgressState['stages'], activeDays: [] };
+    }
   } catch {
-    return {};
+    /* 손상된 데이터는 무시하고 새로 시작 */
   }
+  return initialProgress;
 }
+
+const now = () => new Date().toISOString();
 
 export function ProgressProvider({ children }: { children: ReactNode }) {
   const [state, dispatch] = useReducer(progressReducer, undefined, loadProgress);
@@ -32,9 +45,9 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   const value = useMemo<ProgressContextValue>(
     () => ({
       state,
-      readLesson: (stageId, lessonId) => dispatch({ type: 'lesson/read', stageId, lessonId }),
-      toggleTask: (stageId, taskId) => dispatch({ type: 'task/toggle', stageId, taskId }),
-      submitQuiz: (stageId, score) => dispatch({ type: 'quiz/submit', stageId, score }),
+      readLesson: (stageId, lessonId) => dispatch({ type: 'lesson/read', stageId, lessonId, at: now() }),
+      toggleTask: (stageId, taskId) => dispatch({ type: 'task/toggle', stageId, taskId, at: now() }),
+      submitQuiz: (stageId, score) => dispatch({ type: 'quiz/submit', stageId, score, at: now() }),
       resetProgress: () => dispatch({ type: 'progress/reset' }),
     }),
     [state],

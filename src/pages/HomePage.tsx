@@ -4,13 +4,14 @@ import { getStageStatus } from '@/features/progress/selectors';
 import { ButtonLink } from '@/components/ui/Button';
 import { RoadmapMap } from '@/components/roadmap/RoadmapMap';
 import { RankCard } from '@/components/stamp/RankCard';
+import { StreakCard } from '@/components/streak/StreakCard';
 import { cx } from '@/lib/cx';
 import styles from './HomePage.module.css';
 
 export function HomePage() {
   const { state } = useProgress();
   const nextStage = stages.find((s) => getStageStatus(state, s) !== 'cleared');
-  const started = Object.keys(state).length > 0;
+  const started = Object.keys(state.stages).length > 0;
 
   return (
     <>
@@ -44,7 +45,10 @@ export function HomePage() {
           </div>
         </div>
 
-        <RankCard />
+        <div className={styles.heroSide}>
+          <RankCard />
+          <StreakCard />
+        </div>
       </section>
 
       <section className={cx('container', styles.roadmap)} aria-labelledby="roadmap-title">

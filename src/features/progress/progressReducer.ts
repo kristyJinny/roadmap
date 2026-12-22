@@ -1,3 +1,5 @@
+import { toDayKey } from '@/lib/date';
+
 export const PASS_SCORE = 70;
 
 export interface StageProgress {
@@ -9,13 +11,20 @@ export interface StageProgress {
   clearedAt: string | null;
 }
 
-export type ProgressState = Record<number, StageProgress>;
+export interface ProgressState {
+  stages: Record<number, StageProgress>;
+  /** 학습한 날짜(YYYY-MM-DD, 로컬 기준) — 연속 학습일 계산용 */
+  activeDays: string[];
+}
 
+/** at: 액션 발생 시각(ISO). 리듀서를 순수하게 유지하려고 바깥에서 주입합니다. */
 export type ProgressAction =
-  | { type: 'lesson/read'; stageId: number; lessonId: string }
-  | { type: 'task/toggle'; stageId: number; taskId: string }
-  | { type: 'quiz/submit'; stageId: number; score: number }
+  | { type: 'lesson/read'; stageId: number; lessonId: string; at: string }
+  | { type: 'task/toggle'; stageId: number; taskId: string; at: string }
+  | { type: 'quiz/submit'; stageId: number; score: number; at: string }
   | { type: 'progress/reset' };
+
+export const initialProgress: ProgressState = { stages: {}, activeDays: [] };
 
 export const createEmptyStageProgress = (): StageProgress => ({
   readLessons: [],
@@ -27,23 +36,30 @@ export const createEmptyStageProgress = (): StageProgress => ({
 const updateStage = (
   state: ProgressState,
   stageId: number,
+  at: string,
   updater: (prev: StageProgress) => StageProgress,
-): ProgressState => ({
-  ...state,
-  [stageId]: updater(state[stageId] ?? createEmptyStageProgress()),
-});
+): ProgressState => {
+  const day = toDayKey(new Date(at));
+  return {
+    stages: {
+      ...state.stages,
+      [stageId]: updater(state.stages[stageId] ?? createEmptyStageProgress()),
+    },
+    activeDays: state.activeDays.includes(day) ? state.activeDays : [...state.activeDays, day],
+  };
+};
 
 export function progressReducer(state: ProgressState, action: ProgressAction): ProgressState {
   switch (action.type) {
     case 'lesson/read':
-      return updateStage(state, action.stageId, (prev) =>
+      return updateStage(state, action.stageId, action.at, (prev) =>
         prev.readLessons.includes(action.lessonId)
           ? prev
           : { ...prev, readLessons: [...prev.readLessons, action.lessonId] },
       );
 
     case 'task/toggle':
-      return updateStage(state, action.stageId, (prev) => ({
+      return updateStage(state, action.stageId, action.at, (prev) => ({
         ...prev,
         doneTasks: prev.doneTasks.includes(action.taskId)
           ? prev.doneTasks.filter((id) => id !== action.taskId)
@@ -51,15 +67,14 @@ export function progressReducer(state: ProgressState, action: ProgressAction): P
       }));
 
     case 'quiz/submit':
-      return updateStage(state, action.stageId, (prev) => ({
+      return updateStage(state, action.stageId, action.at, (prev) => ({
         ...prev,
         quizBest: Math.max(prev.quizBest ?? 0, action.score),
-        clearedAt:
-          prev.clearedAt ?? (action.score >= PASS_SCORE ? new Date().toISOString() : null),
+        clearedAt: prev.clearedAt ?? (action.score >= PASS_SCORE ? action.at : null),
       }));
 
     case 'progress/reset':
-      return {};
+      return initialProgress;
 
     default:
       return state;

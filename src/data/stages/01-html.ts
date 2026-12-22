@@ -102,6 +102,29 @@ export const stage01: Stage = {
       description: 'div 없이(또는 최소화) header / nav / main / article / aside / footer 로 블로그 상세 페이지의 구조를 작성하세요.',
       difficulty: 1,
       hint: '브라우저 확장 "HeadingsMap"으로 heading 구조를 확인해 보세요.',
+      playground: {
+        html: `<!-- div 대신 시맨틱 태그로 바꿔보세요 -->
+<div class="header">
+  <div class="logo">My Blog</div>
+  <div class="menu">홈 · 글목록 · 소개</div>
+</div>
+
+<div class="content">
+  <div class="post">
+    <div class="title">시맨틱 마크업이 중요한 이유</div>
+    <div class="text">검색엔진과 스크린리더가 구조를 이해할 수 있어요.</div>
+  </div>
+  <div class="related">관련 글</div>
+</div>
+
+<div class="footer">© 2026</div>`,
+        css: `body { max-width: 640px; }
+header, nav, main, article, aside, footer {
+  outline: 2px dashed tomato;
+  padding: 8px;
+  margin: 8px 0;
+}`,
+      },
     },
     {
       id: 'html-p2',
@@ -109,6 +132,26 @@ export const stage01: Stage = {
       description: '이름, 이메일, 비밀번호, 약관 동의(체크박스 그룹)가 있는 폼을 만드세요. 모든 입력에 label을 연결하고 올바른 type과 autocomplete를 지정합니다.',
       difficulty: 2,
       hint: '키보드 Tab 만으로 끝까지 가입이 가능해야 합니다.',
+      playground: {
+        html: `<form id="signup">
+  <!-- TODO: label 연결, type, autocomplete 지정 -->
+  <input placeholder="이름" />
+  <input placeholder="이메일" />
+  <input placeholder="비밀번호" />
+
+  <!-- TODO: fieldset + legend로 약관 동의 그룹 -->
+
+  <button>가입하기</button>
+</form>`,
+        css: `form { display: grid; gap: 12px; max-width: 320px; }
+label { font-weight: 600; font-size: 14px; }
+input { padding: 8px; }`,
+        js: `document.querySelector('#signup').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(e.target));
+  console.log('제출 데이터', data);
+});`,
+      },
     },
     {
       id: 'html-p3',

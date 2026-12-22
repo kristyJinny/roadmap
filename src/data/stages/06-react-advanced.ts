@@ -99,12 +99,81 @@ export function Button({ variant = 'primary', size = 'md', ...rest }: ButtonProp
       title: 'useLocalStorage 훅',
       description: 'useState와 같은 사용법이면서 값이 localStorage에 저장·복원되는 제네릭 커스텀 훅 useLocalStorage<T>(key, initial)을 만드세요.',
       difficulty: 2,
+      hint: '에디터 미리보기의 localStorage는 실행할 때마다 비워지는 메모리 저장소예요. "다시 마운트" 버튼으로 값이 복원되는지 확인하세요.',
+      playground: {
+        react: `import { useEffect, useState } from 'react';
+
+function useLocalStorage<T>(key: string, initial: T) {
+  // TODO: lazy initializer로 localStorage 값 읽기 (JSON.parse)
+  const [value, setValue] = useState<T>(initial);
+
+  // TODO: value가 바뀌면 localStorage에 저장 (JSON.stringify)
+  useEffect(() => {}, [key, value]);
+
+  return [value, setValue] as const;
+}
+
+function Profile() {
+  const [name, setName] = useLocalStorage('name', '');
+  const [count, setCount] = useLocalStorage('count', 0);
+
+  return (
+    <div className="box">
+      <input value={name} onChange={(e) => setName(e.target.value)} placeholder="이름" />
+      <button onClick={() => setCount(count + 1)}>클릭 {count}</button>
+    </div>
+  );
+}
+
+export default function App() {
+  const [mounted, setMounted] = useState(true);
+  return (
+    <>
+      <button onClick={() => setMounted((m) => !m)}>
+        {mounted ? '언마운트' : '다시 마운트'}
+      </button>
+      {mounted && <Profile />}
+    </>
+  );
+}`,
+        css: `.box { display: flex; gap: 8px; margin-top: 12px; }
+input { padding: 6px; }`,
+      },
     },
     {
       id: 'adv-p2',
       title: '타입 안전한 디자인 시스템',
       description: 'Button, Badge, Input 컴포넌트를 TypeScript로 작성하고, 네이티브 속성(ComponentProps)을 확장해 모두 전달되게 하세요.',
       difficulty: 2,
+      hint: '에디터는 타입을 제거하고 실행만 해요(타입 검사는 안 함). 타입 체크는 로컬 프로젝트에서 tsc로 확인하세요.',
+      playground: {
+        react: `import type { ComponentProps } from 'react';
+
+type ButtonProps = ComponentProps<'button'> & {
+  variant?: 'primary' | 'ghost';
+};
+
+function Button({ variant = 'primary', className, ...rest }: ButtonProps) {
+  const classes = ['btn', 'btn--' + variant, className].filter(Boolean).join(' ');
+  return <button className={classes} {...rest} />;
+}
+
+// TODO: Badge — tone?: 'success' | 'warning' 을 받는 span
+// TODO: Input — label: string 을 받고 ComponentProps<'input'> 을 확장 (useId로 연결)
+
+export default function App() {
+  return (
+    <div className="stack">
+      <Button onClick={() => console.log('clicked!')}>Primary</Button>
+      <Button variant="ghost" aria-label="닫기">✕</Button>
+    </div>
+  );
+}`,
+        css: `.stack { display: flex; gap: 8px; align-items: center; }
+.btn { padding: 8px 14px; border: 2px solid #222; border-radius: 8px; font-weight: 700; }
+.btn--primary { background: #7048e8; color: #fff; }
+.btn--ghost { background: transparent; border-color: transparent; }`,
+      },
     },
     {
       id: 'adv-p3',
@@ -112,6 +181,32 @@ export function Button({ variant = 'primary', size = 'md', ...rest }: ButtonProp
       description: '뉴스레터 구독 폼을 useActionState로 구현하고, 제출 중 버튼 비활성화와 결과 메시지를 표시하세요.',
       difficulty: 3,
       hint: '서버가 없다면 setTimeout을 감싼 Promise로 지연을 흉내 내세요.',
+      playground: {
+        react: `import { useActionState } from 'react';
+
+const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+// 가짜 API: 1초 뒤 @ 포함 여부로 성공/실패
+async function subscribe(email: string) {
+  await wait(1000);
+  return email.includes('@');
+}
+
+export default function App() {
+  // TODO: useActionState로 [message, formAction, isPending] 만들기
+  //  - action: formData에서 email을 꺼내 subscribe 호출
+  //  - 성공/실패 메시지를 반환
+
+  return (
+    <form>
+      <input name="email" placeholder="you@example.com" />
+      <button>구독</button>
+    </form>
+  );
+}`,
+        css: `form { display: flex; gap: 8px; }
+input { padding: 8px; width: 220px; }`,
+      },
     },
   ],
   quiz: [

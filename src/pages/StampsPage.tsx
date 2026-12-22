@@ -5,6 +5,7 @@ import { getStageProgress, getStageStatus } from '@/features/progress/selectors'
 import { Stamp } from '@/components/ui/Stamp';
 import { Button } from '@/components/ui/Button';
 import { RankCard } from '@/components/stamp/RankCard';
+import { StreakCard } from '@/components/streak/StreakCard';
 import { cx, formatDate, pad2 } from '@/lib/cx';
 import styles from './StampsPage.module.css';
 
@@ -27,6 +28,7 @@ export function StampsPage() {
       <div className={styles.layout}>
         <aside className={styles.side}>
           <RankCard />
+          <StreakCard showBadges />
           <Button variant="ghost" size="sm" onClick={handleReset}>
             ↺ 진행 기록 초기화
           </Button>

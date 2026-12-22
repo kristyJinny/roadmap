@@ -7,10 +7,10 @@ import {
 } from './progressReducer';
 
 export const getStageProgress = (state: ProgressState, stageId: number): StageProgress =>
-  state[stageId] ?? createEmptyStageProgress();
+  state.stages[stageId] ?? createEmptyStageProgress();
 
 export const isStageCleared = (state: ProgressState, stageId: number) =>
-  Boolean(state[stageId]?.clearedAt);
+  Boolean(state.stages[stageId]?.clearedAt);
 
 export function getStageStatus(state: ProgressState, stage: Stage): StageStatus {
   const progress = getStageProgress(state, stage.id);
@@ -62,7 +62,7 @@ export function getStageCompletion(state: ProgressState, stage: Stage) {
 export const XP = { lesson: 10, task: 20, clear: 100 } as const;
 
 export function getTotalXp(state: ProgressState) {
-  return Object.values(state).reduce(
+  return Object.values(state.stages).reduce(
     (sum, p) =>
       sum +
       p.readLessons.length * XP.lesson +
@@ -74,7 +74,7 @@ export function getTotalXp(state: ProgressState) {
 }
 
 export const getClearedCount = (state: ProgressState) =>
-  Object.values(state).filter((p) => p.clearedAt).length;
+  Object.values(state.stages).filter((p) => p.clearedAt).length;
 
 /** 도장 컨셉: 띠 등급 */
 export const RANKS = [

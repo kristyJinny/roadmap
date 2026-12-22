@@ -85,18 +85,51 @@ export const stage02: Stage = {
       title: '반응형 헤더 만들기',
       description: '로고 / 메뉴 / 버튼으로 구성된 헤더를 Flex로 만들고, 768px 미만에서는 메뉴가 가로 스크롤 되도록 처리하세요.',
       difficulty: 1,
+      playground: {
+        html: `<header class="header">
+  <a class="logo" href="#">LOGO</a>
+  <nav class="nav">
+    <a href="#">홈</a><a href="#">서비스</a><a href="#">포트폴리오</a>
+    <a href="#">블로그</a><a href="#">고객센터</a>
+  </nav>
+  <button class="btn">시작하기</button>
+</header>`,
+        css: `body { margin: 0; }
+.header {
+  /* TODO: display flex, align-items, gap */
+  padding: 12px 16px;
+  border-bottom: 2px solid #222;
+}
+.nav a { padding: 8px 12px; white-space: nowrap; }
+
+@media (max-width: 767px) {
+  .nav { /* TODO: 가로 스크롤 */ }
+}`,
+      },
     },
     {
       id: 'css-p2',
       title: '미디어쿼리 없는 카드 그리드',
       description: 'Grid의 auto-fill + minmax만으로 화면 폭에 따라 1~4열로 바뀌는 카드 목록을 구현하세요.',
       difficulty: 2,
-      starterCode: {
-        lang: 'css',
-        snippet: `.list {
+      playground: {
+        html: `<ul class="list">
+  <li class="card">카드 1</li><li class="card">카드 2</li>
+  <li class="card">카드 3</li><li class="card">카드 4</li>
+  <li class="card">카드 5</li><li class="card">카드 6</li>
+</ul>`,
+        css: `.list {
   display: grid;
   /* TODO: grid-template-columns */
   gap: 24px;
+  padding: 0;
+  list-style: none;
+}
+.card {
+  padding: 32px 16px;
+  background: #eef2ff;
+  border: 2px solid #222;
+  border-radius: 12px;
 }`,
       },
     },
@@ -106,6 +139,23 @@ export const stage02: Stage = {
       description: '같은 카드 컴포넌트가 사이드바(좁음)에서는 세로형, 본문(넓음)에서는 가로형으로 보이도록 @container를 적용하세요.',
       difficulty: 3,
       hint: '부모에 container-type: inline-size 를 먼저 지정해야 합니다.',
+      playground: {
+        html: `<div class="layout">
+  <aside class="wrap">
+    <article class="card"><div class="thumb"></div><p>사이드바 카드</p></article>
+  </aside>
+  <main class="wrap">
+    <article class="card"><div class="thumb"></div><p>본문 카드</p></article>
+  </main>
+</div>`,
+        css: `.layout { display: grid; grid-template-columns: 160px 1fr; gap: 16px; }
+.wrap { /* TODO: container-type */ }
+
+.card { display: grid; gap: 8px; padding: 12px; border: 2px solid #222; border-radius: 12px; }
+.thumb { aspect-ratio: 16 / 9; background: #c7d2fe; border-radius: 8px; }
+
+/* TODO: @container (min-width: 300px) { ... 가로형 } */`,
+      },
     },
   ],
   quiz: [

@@ -17,7 +17,7 @@
   font-weight: var(--fw-black);
   letter-spacing: 0.12em;
   background: var(--color-surface);
-  border: 2px solid var(--color-text);
+  border: 2px solid var(--color-ink);
   border-radius: var(--radius-full);
 }
 
@@ -41,6 +41,11 @@
 
 .desc b {
   color: var(--color-text);
+}
+
+.heroSide {
+  display: grid;
+  gap: var(--space-6);
 }
 
 .ctas {

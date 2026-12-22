@@ -80,6 +80,24 @@ list.addEventListener('click', (e) => {
       title: '실행 순서 맞히기',
       description: 'console.log, setTimeout, Promise, async/await가 섞인 코드 5개를 직접 작성하고 출력 순서를 예측 → 실행해 확인하세요.',
       difficulty: 1,
+      playground: {
+        js: `// 실행 전에 출력 순서를 먼저 예측해 보세요!
+console.log('1. sync start');
+
+setTimeout(() => console.log('?. timeout'), 0);
+
+Promise.resolve().then(() => console.log('?. promise then'));
+
+(async () => {
+  console.log('?. async 함수 시작');
+  await null;
+  console.log('?. await 이후');
+})();
+
+queueMicrotask(() => console.log('?. microtask'));
+
+console.log('?. sync end');`,
+      },
     },
     {
       id: 'async-p2',
@@ -87,12 +105,73 @@ list.addEventListener('click', (e) => {
       description: 'JSONPlaceholder API로 사용자 목록을 불러와 렌더링하고, 로딩·에러 상태를 표시하세요. 새 검색 시 이전 요청은 AbortController로 취소합니다.',
       difficulty: 3,
       hint: 'https://jsonplaceholder.typicode.com/users',
+      playground: {
+        html: `<input id="q" placeholder="이름 검색" />
+<p id="status"></p>
+<ul id="list"></ul>`,
+        css: `input { padding: 8px; width: 240px; }
+#status { color: #666; font-size: 14px; }`,
+        js: `const $q = document.querySelector('#q');
+const $status = document.querySelector('#status');
+const $list = document.querySelector('#list');
+let controller;
+
+async function search(keyword) {
+  controller?.abort(); // 이전 요청 취소
+  controller = new AbortController();
+  $status.textContent = '불러오는 중…';
+
+  try {
+    const res = await fetch('https://jsonplaceholder.typicode.com/users', {
+      signal: controller.signal,
+    });
+    // TODO: res.ok 확인
+    const users = await res.json();
+    // TODO: keyword로 filter 후 $list 렌더링
+    console.log(users.length + '명 로드');
+    $status.textContent = '';
+  } catch (err) {
+    if (err.name === 'AbortError') return;
+    $status.textContent = '에러: ' + err.message;
+  }
+}
+
+$q.addEventListener('input', (e) => search(e.target.value));
+search('');`,
+      },
     },
     {
       id: 'async-p3',
       title: '이벤트 위임 Todo',
       description: 'ul 하나에만 click 리스너를 달아 완료 토글·삭제가 모두 동작하는 Todo 리스트를 만드세요.',
       difficulty: 2,
+      playground: {
+        html: `<form id="add">
+  <input name="title" placeholder="할 일 입력" required />
+  <button>추가</button>
+</form>
+<ul class="todo-list">
+  <li><span data-action="toggle">이벤트 위임 공부</span> <button data-action="delete">삭제</button></li>
+</ul>`,
+        css: `.todo-list { padding: 0; list-style: none; }
+.todo-list li { display: flex; gap: 8px; padding: 6px 0; }
+.done { text-decoration: line-through; color: #999; }
+[data-action="toggle"] { cursor: pointer; }`,
+        js: `const list = document.querySelector('.todo-list');
+
+document.querySelector('#add').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const title = e.target.title.value;
+  list.insertAdjacentHTML(
+    'beforeend',
+    '<li><span data-action="toggle">' + title + '</span> <button data-action="delete">삭제</button></li>'
+  );
+  e.target.reset();
+});
+
+// TODO: list 하나에만 click 리스너 → closest()로 toggle / delete 분기
+`,
+      },
     },
   ],
   quiz: [

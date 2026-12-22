@@ -32,7 +32,7 @@
 }
 
 .step:hover:not(:disabled) {
-  border-color: var(--color-text);
+  border-color: var(--color-ink);
 }
 
 .step:disabled {
@@ -74,8 +74,8 @@
 }
 
 .active {
-  border-color: var(--color-text);
-  box-shadow: 0 4px 0 var(--color-text);
+  border-color: var(--color-ink);
+  box-shadow: 0 4px 0 var(--color-shadow-ink);
   transform: translateY(-2px);
 }
 

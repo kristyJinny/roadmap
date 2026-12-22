@@ -22,7 +22,7 @@
   left: var(--space-4);
   z-index: 999;
   padding: var(--space-2) var(--space-4);
-  color: var(--color-text-inverse);
+  color: var(--color-bg);
   background: var(--color-text);
   border-radius: var(--radius-md);
 }
