@@ -4,6 +4,7 @@ import { useProgress } from '@/features/progress/ProgressProvider';
 import { getStageProgress, getStageStatus } from '@/features/progress/selectors';
 import { Stamp } from '@/components/ui/Stamp';
 import { Button } from '@/components/ui/Button';
+import { BackupControls } from '@/components/backup/BackupControls';
 import { RankCard } from '@/components/stamp/RankCard';
 import { StreakCard } from '@/components/streak/StreakCard';
 import { cx, formatDate, pad2 } from '@/lib/cx';
@@ -29,6 +30,7 @@ export function StampsPage() {
         <aside className={styles.side}>
           <RankCard />
           <StreakCard showBadges />
+          <BackupControls />
           <Button variant="ghost" size="sm" onClick={handleReset}>
             ↺ 진행 기록 초기화
           </Button>

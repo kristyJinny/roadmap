@@ -3,6 +3,7 @@ import CodeMirror from '@uiw/react-codemirror';
 import { html as langHtml } from '@codemirror/lang-html';
 import { css as langCss } from '@codemirror/lang-css';
 import { javascript as langJs } from '@codemirror/lang-javascript';
+import { CODE_STORAGE_PREFIX } from '@/lib/storageKeys';
 import type { PlaygroundFiles } from '@/types/roadmap';
 import { useTheme } from '@/features/theme/ThemeProvider';
 import { Button } from '@/components/ui/Button';
@@ -76,7 +77,7 @@ function loadFiles(storageKey: string, initial: PlaygroundFiles): Files {
  * - console.log / 에러를 하단 콘솔에 표시, 작성한 코드는 미션별로 자동 저장
  */
 export default function Playground({ id, initial }: PlaygroundProps) {
-  const storageKey = `fe-dojo:code:${id}`;
+  const storageKey = `${CODE_STORAGE_PREFIX}${id}`;
   const mode = getPlaygroundMode(initial);
   const tabs = FILE_TABS[mode];
 

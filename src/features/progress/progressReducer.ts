@@ -22,6 +22,7 @@ export type ProgressAction =
   | { type: 'lesson/read'; stageId: number; lessonId: string; at: string }
   | { type: 'task/toggle'; stageId: number; taskId: string; at: string }
   | { type: 'quiz/submit'; stageId: number; score: number; at: string }
+  | { type: 'progress/replace'; progress: ProgressState }
   | { type: 'progress/reset' };
 
 export const initialProgress: ProgressState = { stages: {}, activeDays: [] };
@@ -72,6 +73,9 @@ export function progressReducer(state: ProgressState, action: ProgressAction): P
         quizBest: Math.max(prev.quizBest ?? 0, action.score),
         clearedAt: prev.clearedAt ?? (action.score >= PASS_SCORE ? action.at : null),
       }));
+
+    case 'progress/replace':
+      return action.progress;
 
     case 'progress/reset':
       return initialProgress;

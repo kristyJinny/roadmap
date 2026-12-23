@@ -1,0 +1,29 @@
+.root {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+}
+
+.help {
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+}
+
+.message,
+.error {
+  font-size: var(--fs-sm);
+}
+
+.message:empty,
+.error:empty {
+  margin-top: calc(-1 * var(--space-2));
+}
+
+.error {
+  color: var(--color-danger);
+}
