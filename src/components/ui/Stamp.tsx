@@ -77,7 +77,15 @@ export function Stamp({
             {`★ STAGE ${pad2(stageNo)} · ${label} · CLEAR ★`}
           </textPath>
         </text>
-        <text x="60" y="64" textAnchor="middle" fontSize="30" stroke="none">
+        {/* 부모 g의 fill="none"을 상속하면 이모지가 그려지지 않으므로 fill을 지정 */}
+        <text
+          x="60"
+          y="64"
+          textAnchor="middle"
+          fill="currentColor"
+          fontSize="30"
+          stroke="none"
+        >
           {emoji}
         </text>
         {clearedAt && (
